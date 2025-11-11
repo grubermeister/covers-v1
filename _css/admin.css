@@ -1,0 +1,42 @@
+/* 
+#CA3366 pink
+#B8B8B8 gray
+#231F20 brown
+*/ 
+ 
+*,
+*:before,
+*:after {
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+	box-sizing: border-box; }
+
+body {
+	margin: 0px;
+	background-color: #FFFFFF;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 16px;
+	color: #000000;
+}
+ul {margin-top: 0px;}
+li {list-style-position: inline; line-height:1.6em;}
+main{display: block}
+a {color: #337ab7;}
+a:link {text-decoration: none;} 
+a:hover {text-decoration: none;}
+img {border:0px;}
+p {margin:0 0 1.2em 0; line-height:1.6em;}
+.noUnderline {text-decoration:none;}
+.whiteText {color:white;}
+.clearIt {clear: both; height: 0; margin: 0; padding: 0;}
+.heading {padding-left:.8em;}
+@media print { 
+    .noprint {visibility: hidden; display: none;} 
+} 
+
+/* Don't print link hrefs */
+@media print {
+  a[href]:after {
+    content: none;
+  }
+}

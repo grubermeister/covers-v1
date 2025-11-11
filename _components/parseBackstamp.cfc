@@ -1,0 +1,53 @@
+<cfcomponent>
+	<cffunction name="init" access="public" returntype="any">
+		<cfreturn this>
+	</cffunction>
+        
+    <!--- Parse E/L Seen --->
+	<cffunction name="parseData" returntype="struct" output="no">
+        <cfargument name="RawStateDataID" required="true" type="numeric" default="0">
+        <cfargument name="RawStateData" required="true" type="string" default="">
+        <cfargument name="UpdateData" required="true" type="numeric" default="0">
+        
+        <cfset var data = structNew()>
+        <cfset data.workingData = "">
+        <cfset data.NewValue = "">
+        <cfset data.returnedData = "">
+            
+        <cfset data.NewValue = arguments.RawStateData>
+            
+        <cftry>
+            <cfif arguments.RawStateData CONTAINS "bkstmp">
+                <cfset data.returnedData = 1>
+            <cfelse>
+                <cfset data.returnedData = 0>
+            </cfif>
+               
+            <cfcatch type="Any">
+                <cfset data.returnedData = "ERROR">
+            </cfcatch>
+        </cftry>
+                
+        <cfif data.returnedData EQ 1>
+            <cfset data.NewValue = Replace(data.NewValue, 'bkstmp', '', "ALL")>
+        </cfif>
+                
+        <cfif arguments.UpdateData EQ 1>
+            <cfif data.returnedData EQ 1>
+                <cfquery name="qryUpdate" datasource="#request.worldcoversDSN#">
+                UPDATE 	tblRawStateData
+                SET 	ynBackstamp = 1
+                WHERE 	nRawStateDataID = #arguments.RawStateDataID#
+                </cfquery>
+            </cfif>
+
+            <cfquery name="qryUpdate" datasource="#request.worldcoversDSN#">
+            UPDATE 	tblRawStateData
+            SET 	txtWorkingData = '#TRIM(data.NewValue)#'
+            WHERE 	nRawStateDataID = #arguments.RawStateDataID#
+            </cfquery>
+        </cfif> 
+
+		<cfreturn data> 
+	</cffunction> 
+</cfcomponent> 

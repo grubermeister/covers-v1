@@ -1,0 +1,11 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+
+<body>
+    <p>Error</p>
+</body>
+</html>
